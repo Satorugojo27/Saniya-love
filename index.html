@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ummuu ❤️ Saniya</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Segoe UI',sans-serif;
+overflow:hidden;
+background:radial-gradient(circle at top,#ff4e8a,#1a001a);
+color:white;
+text-align:center;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:1s ease;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+transform:scale(1.1);
+}
+
+h1{font-size:26px;margin-bottom:15px}
+h2{margin-bottom:20px;font-weight:400}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+margin:10px;
+cursor:pointer;
+font-weight:bold;
+background:white;
+color:#ff4e8a;
+transition:.3s;
+}
+
+button:hover{transform:scale(1.1)}
+
+#noBtn{position:absolute}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+.gallery img{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:15px;
+margin:8px;
+}
+
+#quizResult{margin-top:10px}
+
+#scoreBoard{margin-top:10px}
+
+.typewriter{
+border-right:2px solid white;
+white-space:nowrap;
+overflow:hidden;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+0%{border-color:white}
+50%{border-color:transparent}
+100%{border-color:white}
+}
+</style>
+</head>
+<body>
+
+<div class="screen" id="intro">
+<h1 class="typewriter" id="typing"></h1>
+</div>
+
+<div class="screen hidden" id="home">
+<h1>For My Saniya 💞</h1>
+<h2 id="days"></h2>
+<button onclick="goProposal()">Enter Our Universe ✨</button>
+</div>
+
+<div class="screen hidden" id="proposal">
+<h1>Will You Stay With Me Forever? 💍</h1>
+<button onclick="accepted()">YES ❤️</button>
+<button id="noBtn" onmouseover="teleport()">NO 😜</button>
+</div>
+
+<div class="screen hidden" id="loveMessage">
+<h1>You have always been mine 💞</h1>
+<h2>My bby 💖 I love you the most ❤️🫠</h2>
+<button onclick="openGallery()">See Memories 📸</button>
+</div>
+
+<div class="screen hidden" id="gallery">
+<h1>Our Future Memories 📸</h1>
+<div class="gallery">
+<img src="https://picsum.photos/200?random=1">
+<img src="https://picsum.photos/200?random=2">
+<img src="https://picsum.photos/200?random=3">
+</div>
+<button onclick="openSecret()">Next 💋</button>
+</div>
+
+<div class="screen hidden" id="secret">
+<h1>Love Compatibility Test 💖</h1>
+<p>Who loves more?</p>
+<button onclick="quizWrong()">You</button>
+<button onclick="quizRight()">Me</button>
+<p id="quizResult"></p>
+
+<div id="scoreBoard">Catch the 💖: <span id="score">0</span></div>
+</div>
+
+<canvas id="effects"></canvas>
+
+<script>
+
+// Typewriter Intro
+let text="Ummuu ❤️ Saniya — A Love Story";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,70);
+}else{
+setTimeout(()=>{
+fadeOut("intro");
+fadeIn("home");
+},1000);
+}
+}
+type();
+
+// Anniversary Counter
+let start=new Date("2025-11-24");
+let now=new Date();
+let diff=Math.floor((now-start)/(1000*60*60*24));
+document.getElementById("days").innerText="Together for "+diff+" days ❤️";
+
+// Navigation
+function fadeOut(id){document.getElementById(id).classList.add("hidden")}
+function fadeIn(id){document.getElementById(id).classList.remove("hidden")}
+
+function goProposal(){
+fadeOut("home");
+setTimeout(()=>fadeIn("proposal"),800);
+}
+
+function accepted(){
+fadeOut("proposal");
+setTimeout(()=>fadeIn("loveMessage"),800);
+confetti();
+playMusic();
+}
+
+function openGallery(){
+fadeOut("loveMessage");
+setTimeout(()=>fadeIn("gallery"),800);
+}
+
+function openSecret(){
+fadeOut("gallery");
+setTimeout(()=>fadeIn("secret"),800);
+startGame();
+}
+
+// Teleport NO Button
+function teleport(){
+let btn=document.getElementById("noBtn");
+btn.style.top=Math.random()*80+"vh";
+btn.style.left=Math.random()*80+"vw";
+}
+
+// Floating Hearts
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},300);
+
+// Quiz
+function quizWrong(){
+document.getElementById("quizResult").innerText="Wrong 😜 I love you more!";
+}
+function quizRight(){
+document.getElementById("quizResult").innerText="Correct 😏 But we both crazy in love!";
+}
+
+// Confetti + Fireworks
+let canvas=document.getElementById("effects");
+let ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function confetti(){
+for(let i=0;i<200;i++){
+setTimeout(()=>{
+ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+ctx.beginPath();
+ctx.arc(Math.random()*canvas.width,
+Math.random()*canvas.height,
+Math.random()*6+2,0,Math.PI*2);
+ctx.fill();
+},i*10);
+}
+}
+
+// Love Catch Game
+let score=0;
+function startGame(){
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.innerHTML="💖";
+heart.style.position="absolute";
+heart.style.left=Math.random()*90+"vw";
+heart.style.top="0px";
+heart.style.fontSize="30px";
+document.body.appendChild(heart);
+
+let fall=setInterval(()=>{
+heart.style.top=parseInt(heart.style.top)+5+"px";
+if(parseInt(heart.style.top)>window.innerHeight){
+heart.remove();
+clearInterval(fall);
+}
+},30);
+
+heart.onclick=function(){
+score++;
+document.getElementById("score").innerText=score;
+heart.remove();
+clearInterval(fall);
+}
+},900);
+}
+
+// Romantic Background Tone (no copyright)
+function playMusic(){
+let ctxAudio=new (window.AudioContext||window.webkitAudioContext)();
+let osc=ctxAudio.createOscillator();
+let gain=ctxAudio.createGain();
+osc.type="sine";
+osc.frequency.setValueAtTime(220,ctxAudio.currentTime);
+gain.gain.setValueAtTime(0.05,ctxAudio.currentTime);
+osc.connect(gain);
+gain.connect(ctxAudio.destination);
+osc.start();
+}
+</script>
+
+</body>
+</html>
